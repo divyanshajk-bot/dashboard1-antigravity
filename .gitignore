@@ -1,0 +1,9 @@
+# Local environment logs
+*.log
+.gemini/
+.agents/
+.system_generated/
+scratch/
+walkthrough.md
+task.md
+implementation_plan.md

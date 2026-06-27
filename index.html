@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raipur-Bhilai Heavy Vehicle Dust Mitigation Dashboard</title>
+  <link rel="stylesheet" href="index.css">
+  <!-- FontAwesome for high-quality dashboard icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand-section">
+      <!-- Custom SVG logo indicating airflow and dust suppression -->
+      <svg class="brand-logo" viewBox="0 0 24 24">
+        <path d="M4 12h10m-6-6h12m-8 12h8M2 17l3-3 3 3m11-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <h1>Vriksha Eco-Transport</h1>
+        <span>Raipur-Bhilai Corridor Monitoring & Optimization</span>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tab-btn-problem">
+        <i class="fa-solid fa-triangle-exclamation"></i> Page 1: Problem & Hotspots
+      </button>
+      <button class="tab-btn" id="tab-btn-solution">
+        <i class="fa-solid fa-gears"></i> Page 2: Tech Optimization
+      </button>
+    </div>
+
+    <div class="meta-status">
+      <div class="status-indicator" id="header-indicator">
+        <div class="pulse-dot"></div>
+        <span id="header-indicator-text">HAZARDOUS AIR</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE 1: PROBLEM & HOTSPOT ANALYSIS -->
+    <section class="page active" id="page-problem">
+      <div class="info-alert">
+        <div class="info-alert-icon">
+          <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div class="info-alert-text">
+          <strong>Raipur-Bhilai Dust Corridor Painpoint:</strong> Multi-axle dump trucks carrying coal, ore, and cement slag generate heavy fugitive dust from uncovered beds and gaps in tailgates. The low-pressure wake turbulence behind these vehicles pulls dust upward, degrading ambient AQI and reducing visibility on NH-53. Click on the map hotspots to explore localized demographics and pollution numbers.
+        </div>
+      </div>
+
+      <div class="grid-container">
+        <!-- Map Panel -->
+        <div class="card">
+          <div class="card-title-container">
+            <div class="card-title">
+              <i class="fa-solid fa-map-location-dot card-title-icon"></i>
+              Spatial Risk Distribution
+            </div>
+            <div class="map-tabs">
+              <button class="map-tab-btn active" id="map-tab-cg">Chhattisgarh State Map</button>
+              <button class="map-tab-btn" id="map-tab-corridor">Pain Corridor (NH-53)</button>
+            </div>
+          </div>
+          <p class="card-subtitle" style="margin-top: -0.75rem; margin-bottom: 1.25rem;">
+            Select map view and click glowing nodes to view localized traffic volume and particulate impact details.
+          </p>
+
+          <div class="map-wrapper">
+            <!-- POPUP OVERLAY CARD -->
+            <div class="map-popover" id="map-popover">
+              <div class="popover-header" id="popover-title">Raipur District</div>
+              <div class="popover-row">
+                <span>Avg PM10:</span>
+                <span class="popover-val" id="popover-aqi">325 ug/m³</span>
+              </div>
+              <div class="popover-row">
+                <span>Heavy Traffic:</span>
+                <span class="popover-val" id="popover-traffic">12,500 HCVs/day</span>
+              </div>
+              <div class="popover-row">
+                <span>Health Risk:</span>
+                <span class="popover-val" id="popover-risk" style="color: var(--color-red); font-weight: 700;">Severe</span>
+              </div>
+              <div class="popover-row">
+                <span>Status:</span>
+                <span class="popover-val" id="popover-status">Active Spillage</span>
+              </div>
+            </div>
+
+            <!-- CHHATTISGARH STATE MAP -->
+            <div class="map-container-svg" id="cg-map-wrapper">
+              <svg viewBox="0 0 320 480" style="width: 100%; height: 100%;">
+                <!-- Stylized Outline Map of Chhattisgarh -->
+                <path class="cg-map-path" d="M165,25 L190,65 L215,95 L230,145 L240,195 L225,255 L205,315 L195,365 L175,415 L160,430 L145,415 L150,370 L140,325 L125,275 L110,245 L100,200 L90,170 L85,125 L110,85 L130,45 Z" />
+                
+                <!-- Raipur-Bhilai Industrial belt hotspot boundary -->
+                <ellipse class="cg-map-hotspot-zone" cx="138" cy="228" rx="22" ry="14" />
+                
+                <!-- Korba Hotspot point -->
+                <circle class="cg-map-point hotspot" id="cg-korba" cx="170" cy="140" r="7" />
+                <!-- Bilaspur Point -->
+                <circle class="cg-map-point" id="cg-bilaspur" cx="148" cy="170" r="6" />
+                <!-- Raipur Hotspot Point -->
+                <circle class="cg-map-point hotspot" id="cg-raipur" cx="145" cy="225" r="7" />
+                <!-- Durg/Bhilai Point -->
+                <circle class="cg-map-point hotspot" id="cg-durg" cx="128" cy="230" r="7" />
+                
+                <!-- Map Labels -->
+                <text x="145" y="215" class="map-node-label" style="font-size: 9px;">RAIPUR-BHILAI</text>
+                <text x="170" y="128" class="map-node-label" style="font-size: 8px;">KORBA</text>
+                <text x="150" y="158" class="map-node-label" style="font-size: 8px; fill: var(--text-muted);">BILASPUR</text>
+                <text x="210" y="25" class="map-node-sub">CHHATTISGARH STATE MAP</text>
+              </svg>
+              <div class="map-legend">
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--color-red);"></div>
+                  <span>High Spillage Core</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--color-cyan);"></div>
+                  <span>Coal Transit Routes</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- NH-53 CORRIDOR DEMOGRAPHIC MAP -->
+            <div class="map-container-svg" id="corridor-map-wrapper" style="display: none;">
+              <svg viewBox="0 0 580 400" style="width: 100%; height: 100%;">
+                <!-- Styled Road (National Highway 53) -->
+                <path class="corridor-road" d="M 50,150 Q 150,120 250,180 T 450,220 T 530,210" fill="none" />
+                <path class="corridor-road-inner" d="M 50,150 Q 150,120 250,180 T 450,220 T 530,210" fill="none" />
+
+                <!-- Glow/Threat halos under nodes -->
+                <circle cx="90" cy="142" r="16" fill="rgba(255, 51, 102, 0.15)" class="corridor-glow" />
+                <circle cx="190" cy="150" r="22" fill="rgba(255, 51, 102, 0.22)" class="corridor-glow" />
+                <circle cx="290" cy="188" r="20" fill="rgba(255, 51, 102, 0.20)" class="corridor-glow" />
+                <circle cx="390" cy="214" r="14" fill="rgba(255, 51, 102, 0.12)" class="corridor-glow" />
+                <circle cx="480" cy="217" r="18" fill="rgba(255, 51, 102, 0.16)" class="corridor-glow" />
+
+                <!-- Nodes -->
+                <g class="corridor-node" id="node-bhanpuri">
+                  <circle cx="90" cy="142" r="7" fill="var(--color-cyan)" stroke="#ffffff" stroke-width="1.5" />
+                  <text x="90" y="125" class="map-node-label">BHANPURI</text>
+                  <text x="90" y="133" class="map-node-sub">Entry Bypass</text>
+                </g>
+                <g class="corridor-node" id="node-urla">
+                  <circle cx="190" cy="150" r="8" fill="var(--color-red)" stroke="#ffffff" stroke-width="1.5" />
+                  <text x="190" y="130" class="map-node-label" style="fill: var(--color-red);">URLA IND.</text>
+                  <text x="190" y="138" class="map-node-sub">Core Sponge Iron</text>
+                </g>
+                <g class="corridor-node" id="node-tatibandh">
+                  <circle cx="290" cy="188" r="8" fill="var(--color-red)" stroke="#ffffff" stroke-width="1.5" />
+                  <text x="290" y="170" class="map-node-label">TATIBANDH</text>
+                  <text x="290" y="178" class="map-node-sub">Bypass Hotspot</text>
+                </g>
+                <g class="corridor-node" id="node-kumhari">
+                  <circle cx="390" cy="214" r="6" fill="var(--color-cyan)" stroke="#ffffff" stroke-width="1.5" />
+                  <text x="390" y="196" class="map-node-label">KUMHARI</text>
+                  <text x="390" y="204" class="map-node-sub">Toll Zone</text>
+                </g>
+                <g class="corridor-node" id="node-bhilai">
+                  <circle cx="480" cy="217" r="7" fill="var(--color-red)" stroke="#ffffff" stroke-width="1.5" />
+                  <text x="480" y="199" class="map-node-label">BHILAI CORE</text>
+                  <text x="480" y="207" class="map-node-sub">Steel Plant Hub</text>
+                </g>
+
+                <text x="290" y="30" class="map-node-label" style="font-size: 13px; fill: var(--color-cyan);">NH-53 INDUSTRIAL CORRIDOR (35 KM)</text>
+              </svg>
+              <div class="map-legend">
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--color-red);"></div>
+                  <span>High Slag/Spillage Node</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color" style="background-color: var(--color-cyan);"></div>
+                  <span>Transit Junctions</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inputs and Painpoint metrics panel -->
+        <div class="panel-section">
+          <!-- Baseline stats -->
+          <div class="card">
+            <div class="card-title-container">
+              <div class="card-title">
+                <i class="fa-solid fa-chart-line card-title-icon"></i>
+                Baseline Corridor Painpoint Numbers
+              </div>
+            </div>
+            
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-val high-threat" id="p1-daily-spill">12.5 t</div>
+                <div class="metric-label">Daily Dust Spill</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val high-threat" id="p1-aqi-avg">320</div>
+                <div class="metric-label">Average AQI</div>
+              </div>
+            </div>
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-val" id="p1-pm10-spike" style="color: var(--color-orange);">285 µg</div>
+                <div class="metric-label">PM10 Total</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="p1-visibility" style="color: var(--color-orange);">50m</div>
+                <div class="metric-label">Wake Visibility</div>
+              </div>
+            </div>
+            <div class="demographics-impact" style="margin-top: 1.5rem; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem;">
+              <p style="margin-bottom: 0.5rem;"><i class="fa-solid fa-hospital-user" style="color: var(--color-red); margin-right: 0.4rem;"></i><strong>Demographic Impact:</strong> High concentration of particulate matter has led to a **38% increase in chronic bronchitis and asthma symptoms** among local residents in Urla and Tatibandh village clusters compared to regional baselines.</p>
+              <p><i class="fa-solid fa-car-burst" style="color: var(--color-orange); margin-right: 0.4rem;"></i><strong>Safety Impact:</strong> Wake-vortex dust reduces visibility down to **under 50 meters** behind trailing trucks during peak hauling hours (11 PM - 6 AM), contributing to 18 major highway rear-end collisions annually on Ring Road 1.</p>
+            </div>
+          </div>
+
+          <!-- Parameter Modeler -->
+          <div class="card">
+            <div class="card-title-container">
+              <div class="card-title">
+                <i class="fa-solid fa-sliders card-title-icon"></i>
+                Active Fleet Parameter Modeler
+              </div>
+            </div>
+            
+            <div class="calculator-panel">
+              <div class="input-group">
+                <div class="input-label-container">
+                  <span>Corridor Traffic Density (Daily Trucks):</span>
+                  <span class="input-val-display" id="val-fleet">500</span>
+                </div>
+                <input type="range" class="range-slider" id="slider-fleet" min="100" max="2500" step="50" value="500">
+              </div>
+
+              <div class="input-group">
+                <div class="input-label-container">
+                  <span>Average Corridor Trip Length:</span>
+                  <span class="input-val-display" id="val-distance">80 km</span>
+                </div>
+                <input type="range" class="range-slider" id="slider-distance" min="10" max="200" step="5" value="80">
+              </div>
+
+              <div class="input-group">
+                <div class="input-label-container">
+                  <span>Average Heavy Vehicle Speed:</span>
+                  <span class="input-val-display" id="val-speed">50 km/h</span>
+                </div>
+                <input type="range" class="range-slider" id="slider-speed" min="20" max="80" step="5" value="50">
+              </div>
+
+              <div class="input-group">
+                <span class="input-label-container" style="margin-bottom: 0.25rem;">Cargo Type Handled:</span>
+                <div class="selector-grid">
+                  <button class="selector-btn active" id="btn-cargo-coal">Coal Dust</button>
+                  <button class="selector-btn" id="btn-cargo-ore">Iron Ore Fines</button>
+                  <button class="selector-btn" id="btn-cargo-ash">Fly Ash</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-action" style="margin-top: 1.5rem;" onclick="document.getElementById('tab-btn-solution').click();">
+              Go to Optimization Solution <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: OPTIMIZATION SOLUTION & IMPACT -->
+    <section class="page" id="page-solution">
+      <div class="grid-container">
+        <!-- Interactive Simulator & Spec Details -->
+        <div class="panel-section">
+          <!-- Fluid Particle Physics Simulation -->
+          <div class="card">
+            <div class="card-title-container">
+              <div class="card-title">
+                <i class="fa-solid fa-wind card-title-icon"></i>
+                Vehicle Rear Aerodynamics & Particle Flow Simulator
+              </div>
+            </div>
+            <p class="card-subtitle" style="margin-top: -0.75rem; margin-bottom: 1rem;">
+              Animate and check airflow separation, wake-vortex suction, and particulate dispersion in real-time. Toggle retrofits below:
+            </p>
+
+            <div class="sim-container">
+              <canvas class="sim-canvas" id="sim-canvas"></canvas>
+              
+              <div class="sim-controls-overlay">
+                <label class="toggle-control">
+                  <div class="toggle-switch">
+                    <input type="checkbox" id="toggle-epdm" checked>
+                    <span class="toggle-slider"></span>
+                  </div>
+                  <span>EPDM Seals</span>
+                </label>
+
+                <label class="toggle-control">
+                  <div class="toggle-switch">
+                    <input type="checkbox" id="toggle-aero" checked>
+                    <span class="toggle-slider"></span>
+                  </div>
+                  <span>Aero Plates</span>
+                </label>
+
+                <label class="toggle-control">
+                  <div class="toggle-switch">
+                    <input type="checkbox" id="toggle-mist" checked>
+                    <span class="toggle-slider"></span>
+                  </div>
+                  <span>Electro-Mist</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technologies specs breakdown -->
+          <div class="card">
+            <div class="card-title-container">
+              <div class="card-title">
+                <i class="fa-solid fa-microchip card-title-icon"></i>
+                Mitigation Retrofit Component Breakdown
+              </div>
+            </div>
+            
+            <div class="tech-details-container">
+              <div class="tech-detail-row">
+                <div class="tech-icon-circle">M1</div>
+                <div class="tech-info">
+                  <h4>EPDM Sponge Rubber + PU Double-Lip Gaskets</h4>
+                  <p>Flexible D-profile bulb seal lining the perimeter of the tailgate, paired with a polyurethane slider lip. Yields an airtight seal to block ash/coal leakage from tailgate wear clearances.</p>
+                  <div class="tech-meta">
+                    <span class="tech-tag material">EPDM / PU 85A</span>
+                    <span class="tech-tag cost">₹8,000 / vehicle</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tech-detail-row">
+                <div class="tech-icon-circle">T2</div>
+                <div class="tech-info">
+                  <h4>Active Electrostatic Misting Bar</h4>
+                  <p>15L water tank feeding a high-pressure pump to spray 15-micron droplets directly behind wheels. Droplets are statically charged (1.5kV) to actively attract and settle escaping dust particles.</p>
+                  <div class="tech-meta">
+                    <span class="tech-tag material">DC 24V Pump & Tank</span>
+                    <span class="tech-tag cost">₹22,000 / vehicle</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tech-detail-row">
+                <div class="tech-icon-circle">T3</div>
+                <div class="tech-info">
+                  <h4>Rear Base-Cavity Spoilers (Aero Plates)</h4>
+                  <p>Set of 4 fiberglass composite panels angled inward at 12° on the rear edges of the tipper body. Directs external airflow to fill the low-pressure wake, reducing vacuum suction and saving fuel.</p>
+                  <div class="tech-meta">
+                    <span class="tech-tag material">Fiberglass / ABS</span>
+                    <span class="tech-tag cost">₹10,000 / vehicle</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparative Dashboard & ROI Panel -->
+        <div class="panel-section">
+          <!-- Existing Numbers vs New Numbers Card -->
+          <div class="card">
+            <div class="card-title-container">
+              <div class="card-title">
+                <i class="fa-solid fa-circle-half-stroke card-title-icon"></i>
+                Impact Matrix: Existing vs. Optimized Numbers
+              </div>
+            </div>
+            
+            <div class="comparison-grid">
+              <!-- Card 1: Dust Spillage -->
+              <div class="comp-card">
+                <div class="comp-header">Dust Outflow Rate</div>
+                <div class="comp-side-by-side">
+                  <div class="comp-val-block">
+                    <span class="comp-label">Before</span>
+                    <span class="comp-val unmitigated" id="comp-spill-old">12.5 t</span>
+                  </div>
+                  <div class="comp-val-block">
+                    <span class="comp-label">After</span>
+                    <span class="comp-val mitigated" id="comp-spill-new">0.4 t</span>
+                  </div>
+                </div>
+                <div class="comp-footer">
+                  <span>Reduction</span>
+                  <span class="comp-delta" id="comp-spill-delta">-97%</span>
+                </div>
+              </div>
+
+              <!-- Card 2: Highway PM10 Spike -->
+              <div class="comp-card">
+                <div class="comp-header">Corridor PM10 Spike</div>
+                <div class="comp-side-by-side">
+                  <div class="comp-val-block">
+                    <span class="comp-label">Before</span>
+                    <span class="comp-val unmitigated" id="comp-pm-old">285 ug</span>
+                  </div>
+                  <div class="comp-val-block">
+                    <span class="comp-label">After</span>
+                    <span class="comp-val mitigated" id="comp-pm-new">82 ug</span>
+                  </div>
+                </div>
+                <div class="comp-footer">
+                  <span>Reduction</span>
+                  <span class="comp-delta" id="comp-pm-delta">-71%</span>
+                </div>
+              </div>
+
+              <!-- Card 3: AQI -->
+              <div class="comp-card">
+                <div class="comp-header">Highway AQI</div>
+                <div class="comp-side-by-side">
+                  <div class="comp-val-block">
+                    <span class="comp-label">Before</span>
+                    <span class="comp-val unmitigated" id="comp-aqi-old">320</span>
+                  </div>
+                  <div class="comp-val-block">
+                    <span class="comp-label">After</span>
+                    <span class="comp-val mitigated" id="comp-aqi-new">82</span>
+                  </div>
+                </div>
+                <div class="comp-footer">
+                  <span>Improvement</span>
+                  <span class="comp-delta" id="comp-aqi-delta">-238 AQI</span>
+                </div>
+              </div>
+
+              <!-- Card 4: Visibility Distance -->
+              <div class="comp-card">
+                <div class="comp-header">Trailing Visibility</div>
+                <div class="comp-side-by-side">
+                  <div class="comp-val-block">
+                    <span class="comp-label">Before</span>
+                    <span class="comp-val unmitigated" id="comp-vis-old">50m</span>
+                  </div>
+                  <div class="comp-val-block">
+                    <span class="comp-label">After</span>
+                    <span class="comp-val mitigated" id="comp-vis-new">420m</span>
+                  </div>
+                </div>
+                <div class="comp-footer">
+                  <span>Increase</span>
+                  <span class="comp-delta" id="comp-vis-delta">+740%</span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="card-subtitle" style="font-size: 0.8rem; line-height: 1.4;">
+              <i class="fa-solid fa-shield-halved" style="color: var(--color-green); margin-right: 0.4rem;"></i>
+              Implementing EPDM seals stops raw tailgate spillage, while active misting knocks down escaping particulates. Aerodynamic plates streamline airflow to mitigate tire kick-up and vortex dispersion.
+            </p>
+          </div>
+
+          <!-- Economic & Fleet ROI Analysis -->
+          <div class="card">
+            <div class="card-title-container">
+              <div class="card-title">
+                <i class="fa-solid fa-hand-holding-dollar card-title-icon"></i>
+                Mitigation Economics & ROI Calculator
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-val" id="stat-capex" style="color: var(--color-cyan);">₹200 Lakhs</div>
+                <div class="metric-label">Total CapEx</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="stat-savings" style="color: var(--color-green);">₹312 L/yr</div>
+                <div class="metric-label">Fleet Savings</div>
+              </div>
+            </div>
+            
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-val" id="stat-payback" style="color: var(--color-green);">7.7 mos</div>
+                <div class="metric-label">Payback Period</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="stat-co2" style="color: var(--color-cyan);">196 t/yr</div>
+                <div class="metric-label">CO2 Offset</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; font-size: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; color: var(--text-muted);">
+              <p style="margin-bottom: 0.4rem;"><i class="fa-solid fa-circle-check" style="color: var(--color-green); margin-right: 0.3rem;"></i>**Spillage Prevention Value:** Retaining material (coal, ore) saves cargo owners thousands of rupees in transit losses per vehicle annually.</p>
+              <p><i class="fa-solid fa-circle-check" style="color: var(--color-green); margin-right: 0.3rem;"></i>**Aerodynamic Payback:** A 3.2% drop in diesel consumption pays for the cost of the aero plates and EPDM seals in less than 8 months of operations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
